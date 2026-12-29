@@ -1,98 +1,126 @@
-document.addEventListener("DOMContentLoaded", function() {
-    document.getElementById('search-button').addEventListener('click', function() {
-        const username = document.getElementById('username-input').value.trim();
-        document.getElementById('project-list').innerHTML = '';
+document.getElementById('search-button').addEventListener('click', fetchContributions);
 
-        if (username) {
+document.getElementById('all-btn').addEventListener('click', () =>
+    filterContributions('all'));
+
+document.getElementById('push-btn').addEventListener('click', () =>
+    filterContributions('push'));
+
+document.getElementById('pull-btn').addEventListener('click', () =>
+    filterContributions('pull'));
+
+document.getElementById('issue-btn').addEventListener('click', () =>
+    filterContributions('issue'));
+
+function fetchContributions() {
+    const username = document.getElementById('username-input').value;
+
+    if (!username) {
+        alert('Please enter a GitHub username');
+        return;
+    }
+
+    fetch(`https://api.github.com/users/${username}`)
+        .then(response => response.json())
+        .then(profile => {
+            document.getElementById('profile-picture').src = profile.avatar_url;
+
+            document.getElementById('profile-name').textContent =
+                profile.name || 'No Name';
+
+            document.getElementById('profile-username').textContent =
+                profile.login;
+
+            document.getElementById('profile-username').href =
+                `https://github.com/${profile.login}`;
+
+            document.getElementById('profile-username').target = '_blank';
+
             fetch(`https://api.github.com/users/${username}/events`)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok ' + response.statusText);
-                    }
-                    return response.json();
-                })
+                .then(response => response.json())
                 .then(events => {
-                    if (events.length === 0) {
-                        document.getElementById('project-list').innerHTML =
-                            '<p>No activity found for this username.</p>';
-                    } else {
-                        const activities = events.filter(event =>
-                            event.type === 'PullRequestEvent' ||
-                            event.type === 'IssuesEvent' ||
-                            event.type === 'PushEvent'
-                        );
+                    document.getElementById('project-list').innerHTML = '';
 
-                        if (activities.length === 0) {
-                            document.getElementById('project-list').innerHTML =
-                                '<p>No relevant public activity found for this username.</p>';
-                        } else {
-                            activities.forEach(activity => {
-                                displayActivity(activity,
-                                    document.getElementById('project-list'));
-                            });
+                    events.forEach(event => {
+                        const eventType = event.type;
+
+                        if (
+                            eventType === 'PushEvent' ||
+                            eventType === 'PullRequestEvent' ||
+                            eventType === 'IssuesEvent'
+                        ) {
+                            const repo = event.repo.name;
+                            const action = event.payload.action || 'Action';
+
+                            const url = eventType === 'PushEvent'
+                                ? (event.payload.head
+                                    ? `https://github.com/${repo}/commit/${event.payload.head}`
+                                    : `https://github.com/${repo}`)
+                                : eventType === 'PullRequestEvent'
+                                    ? event.payload.pull_request.html_url
+                                    : event.payload.issue.html_url;
+
+                            const number = eventType === 'PullRequestEvent'
+                                ? event.payload.pull_request.number
+                                : eventType === 'IssuesEvent'
+                                    ? event.payload.issue.number
+                                    : 'N/A';
+
+                            const link = `
+                                <a href="${url}" target="_blank">
+                                    ${action} ${eventType} #${number} to ${repo}
+                                </a>
+                            `;
+
+                            const date =
+                                new Date(event.created_at).toLocaleString();
+
+                            const eventElement =
+                                document.createElement('div');
+
+                            eventElement.className =
+                                `card ${eventType.toLowerCase()}`;
+
+                            eventElement.innerHTML = `
+                                <h3>${eventType}</h3>
+                                ${link}
+                                <span>${date}</span>
+                            `;
+
+                            document.getElementById('project-list')
+                                .appendChild(eventElement);
                         }
-                    }
+                    });
                 })
                 .catch(error => {
-                    document.getElementById('project-list').innerHTML =
-                        '<p>Error fetching data: ' + error.message + '</p>';
+                    console.error('Error fetching events:', error);
+                    alert('Error fetching events');
                 });
+        })
+        .catch(error => {
+            console.error('Error fetching profile:', error);
+            alert('Error fetching profile');
+        });
+}
+
+function filterContributions(filterType) {
+    const events = document.querySelectorAll('#project-list .card');
+
+    events.forEach(event => {
+        if (event.classList.contains(filterType)) {
+            event.style.display = 'block';
         } else {
-            document.getElementById('project-list').innerHTML =
-                '<p>Please enter a GitHub username.</p>';
+            event.style.display = 'none';
         }
     });
 
-    function displayActivity(activity, displayArea) {
-        const activityDiv = document.createElement('div');
-        activityDiv.className = 'activity';
+    const buttons = document.querySelectorAll('button');
 
-        const typeElement = document.createElement('h2');
-        typeElement.textContent = activity.type;
-        activityDiv.appendChild(typeElement);
-
-        const repoElement = document.createElement('p');
-        repoElement.textContent = 'Repository: ' + activity.repo.name;
-        activityDiv.appendChild(repoElement);
-
-        const descriptionElement = document.createElement('p');
-        descriptionElement.textContent = 'Description: ' +
-            (activity.payload.description || 'No description available');
-        activityDiv.appendChild(descriptionElement);
-
-        const actionElement = document.createElement('p');
-        actionElement.textContent = 'Action: ' + activity.payload.action;
-        activityDiv.appendChild(actionElement);
-
-        if (activity.type === 'PullRequestEvent') {
-            const pullRequestUrl =
-                `https://github.com/${activity.repo.name}/pull/${activity.payload.pull_request.number}`;
-
-            const pullRequestLink = document.createElement('a');
-            pullRequestLink.href = pullRequestUrl;
-            pullRequestLink.textContent = 'View Pull Request';
-            activityDiv.appendChild(pullRequestLink);
+    buttons.forEach(button => {
+        if (button.textContent.toLowerCase() === filterType) {
+            button.classList.add('active');
+        } else {
+            button.classList.remove('active');
         }
-
-        if (activity.type === 'IssuesEvent') {
-            const issueUrl =
-                `https://github.com/${activity.repo.full_name}/issues/${activity.payload.issue.number}`;
-
-            const issueLink = document.createElement('a');
-            issueLink.href = issueUrl;
-            issueLink.textContent = 'View Issue';
-            activityDiv.appendChild(issueLink);
-        }
-
-       if (activity.type === 'PushEvent') {
-    const commitUrl = `https://github.com/${activity.repo.name}/commit/${activity.payload.head 
-|| activity.repo.name}`;
-    const commitLink = document.createElement('a');
-    commitLink.href = commitUrl;
-    commitLink.textContent = 'View Commit';
-    activityDiv.appendChild(commitLink);
+    });
 }
-
-        displayArea.appendChild(activityDiv);
-    }
-});

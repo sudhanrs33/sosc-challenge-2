@@ -1,102 +1,93 @@
 body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #f4f4f4;
-  color: #333;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    margin: 0;
+    padding: 0;
 }
 
-.header {
-  background-color: #4CAF50;
-  color: white;
-  padding: 1em;
-  text-align: center;
+header {
+    background-color: #ffffff;
+    padding: 1rem;
+    text-align: center;
 }
 
-.main {
-  padding: 1em;
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #16a34a;
 }
 
-.search-section {
-  margin-bottom: 2em;
+main {
+    padding: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-.search-section h2 {
-  margin-bottom: 0.5em;
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.search-section input {
-  padding: 0.5em;
-  margin-right: 1em;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+.card img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1rem;
 }
 
-.search-section button {
-  padding: 0.5em 1em;
-  border: none;
-  background-color: #4CAF50;
-  color: white;
-  border-radius: 4px;
-  cursor: pointer;
+.card h2, .card h3 {
+    margin: 0;
+    color: #16a34a;
 }
 
-.search-section button:hover {
-  background-color: #45a049;
+.card a {
+    color: #16a34a;
+    text-decoration: none;
 }
 
-.project-list {
-  margin-top: 1em;
-  background-color: #fff;
-  padding: 1em;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+.card a:hover {
+    text-decoration: underline;
 }
 
-.project-list h2 {
-  margin: 0 0 1em;
+button {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 0.5rem;
 }
 
-.project-list ul {
-  list-style-type: none;
-  padding: 0;
+button.active {
+    background-color: #27ae60;
 }
 
-.project-list li {
-  padding: 0.5em 0;
-  border-bottom: 1px solid #ddd;
+footer {
+    background-color: #ffffff;
+    padding: 0.5rem;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
 }
 
-.project-list li:last-child {
-  border-bottom: none;
+@media (max-width: 1100px) {
+    main {
+        padding: 1rem;
+    }
 }
 
-.project-list a {
-  text-decoration: none;
-  color: #4CAF50;
-}
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
 
-.project-list a:hover {
-  text-decoration: underline;
-}
-
-.footer {
-  background-color: #333;
-  color: white;
-  text-align: center;
-  padding: 1em;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-}
-
-.error {
-  color: red;
-}
-
-@media (max-width: 600px) {
-  .project-list li {
-    padding: 0.5em 0;
-    border-bottom: 1px solid #ddd;
-  }
+    .card {
+        padding: 0.5rem;
+    }
 }
