@@ -1924,3 +1924,75 @@ event.classList.contains(eventClasses[filterType]))) {
     });
 }
 ```
+>>> Generate a simple and professional README.md for my GitHub Contribution Tracker.
+... 
+... Include:
+... - Project title
+... - Problem statement
+... - Proposed solution
+... - Features
+... - Technologies used
+... - Installation and running instructions
+... - How to use the website
+... - Limitations
+... 
+... My project uses HTML, CSS, JavaScript and the GitHub public API. It displays GitHub profiles and 
+... recent public pushes, pull requests and issues with filtering options.
+... 
+... Repository:
+... https://github.com/sudhanrs33/sosc-challenge-2
+... 
+... The website runs by opening index.html in a browser. No installation or API key is required.
+... 
+... Keep it simple, accurate and beginner-friendly. Return only Markdown content.
+# GitHub Contribution Tracker
+
+## Problem Statement
+
+Users often need to track their recent contributions to GitHub repositories, including pushes, 
+pull requests, and issues. However, manually checking each repository can be time-consuming and 
+not very user-friendly.
+
+## Proposed Solution
+
+The GitHub Contribution Tracker is a simple, professional website that displays recent 
+contributions to a GitHub profile with filtering options. It allows users to see their latest 
+activity in their repositories without having to visit each repository individually.
+
+## Features
+
+- Display recent pushes, pull requests, and issues for a GitHub profile.
+- Filter contributions by type: pushes, pull requests, and issues.
+- Show the profile picture, name, and links to the user's GitHub profile and repositories.
+- Responsive design for laptop and mobile devices.
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- GitHub Public API
+
+## Installation and Running Instructions
+
+1. Clone the repository to your local machine:
+   ```bash
+   git clone https://github.com/sudhanrs33/sosc-challenge-2.git
+   ```
+2. Open the `index.html` file in your web browser.
+
+## How to Use the Website
+
+1. Enter a GitHub username in the search input field.
+2. Click the "Search" button to display recent contributions.
+3. Use the filter buttons to view pushes, pull requests, and issues separately.
+4. Click on a contribution to view the detailed information on the GitHub website.
+
+## Limitations
+
+- The website uses the GitHub Public API, which may have rate limits or restrictions.
+- The website assumes that the user has public repositories and contributions.
+- The website does not handle errors or edge cases (e.g., private repositories, no 
+contributions).
+
+Feel free to contribute to the project or report any issues on the GitHub repository page.
