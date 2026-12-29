@@ -1847,3 +1847,80 @@ function filterContributions(filterType) {
     });
 }
 ```
+>>> My contribution tracker is successfully displaying GitHub activity, but the filter buttons are no
+... t working.
+... 
+... The generated cards have these classes:
+... card pushevent
+... card pullrequestevent
+... card issuesevent
+... 
+... My buttons pass these filter values:
+... all, push, pull, issue
+... 
+... The button IDs are:
+... all-btn, push-btn, pull-btn, issue-btn
+... 
+... Correct only the filterContributions(filterType) function so that all four filters work correctly
+...  and the selected button becomes active.
+... 
+... Return only the corrected function. No explanation.
+```javascript
+function filterContributions(filterType) {
+    const events = document.querySelectorAll('#project-list .card');
+    events.forEach(event => {
+        if (filterType === 'all' || event.classList.contains(filterType.toLowerCase() + 
+'event')) {
+            event.style.display = 'block';
+        } else {
+            event.style.display = 'none';
+        }
+    });
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(button => {
+        if (button.textContent.toLowerCase() === filterType) {
+            button.classList.add('active');
+        } else {
+            button.classList.remove('active');
+        }
+    });
+}
+```
+>>> Use an explicit mapping:
+... push = pushevent
+... pull = pullrequestevent
+... issue = issuesevent
+... all = show every card
+... 
+... Do not concatenate filterType with event.
+... 
+... For active buttons, compare button.id with filterType + '-btn'. Select only buttons inside #filte
+... rs.
+... 
+... Return only the corrected filterContributions function.
+```javascript
+function filterContributions(filterType) {
+    const eventClasses = {
+        push: 'pushevent',
+        pull: 'pullrequestevent',
+        issue: 'issuesevent'
+    };
+    const events = document.querySelectorAll('#project-list .card');
+    events.forEach(event => {
+        if (filterType === 'all' || (filterType in eventClasses && 
+event.classList.contains(eventClasses[filterType]))) {
+            event.style.display = 'block';
+        } else {
+            event.style.display = 'none';
+        }
+    });
+    const buttons = document.querySelectorAll('#filters button');
+    buttons.forEach(button => {
+        if (button.id === filterType + '-btn') {
+            button.classList.add('active');
+        } else {
+            button.classList.remove('active');
+        }
+    });
+}
+```

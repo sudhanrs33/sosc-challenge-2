@@ -104,23 +104,34 @@ function fetchContributions() {
 }
 
 function filterContributions(filterType) {
+    const eventClasses = {
+        push: 'pushevent',
+        pull: 'pullrequestevent',
+        issue: 'issuesevent'
+    };
+
     const events = document.querySelectorAll('#project-list .card');
 
     events.forEach(event => {
-        if (event.classList.contains(filterType)) {
+        if (
+            filterType === 'all' ||
+            (filterType in eventClasses &&
+            event.classList.contains(eventClasses[filterType]))
+        ) {
             event.style.display = 'block';
         } else {
             event.style.display = 'none';
         }
     });
 
-    const buttons = document.querySelectorAll('button');
+    const buttons = document.querySelectorAll('#filters button');
 
     buttons.forEach(button => {
-        if (button.textContent.toLowerCase() === filterType) {
+        if (button.id === filterType + '-btn') {
             button.classList.add('active');
         } else {
             button.classList.remove('active');
         }
     });
+
 }
